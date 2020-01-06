@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace OhioState.Collections
+namespace CrawfisSoftware.Collections
 {
     /// <summary>
     /// Represents a first-in, first-out collection of objects as in a queue, but

@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Threading;
 
-namespace OhioState.Collections
+namespace CrawfisSoftware.Collections
 {
     /// <summary>
     /// Represents a first-in, first-out collection of objects. It is based on

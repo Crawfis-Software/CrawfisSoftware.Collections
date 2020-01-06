@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace OhioState.Collections
+namespace CrawfisSoftware.Collections
 {
     /// <summary>
     /// A Command Design pattern using Generics and delegates (or lambda expression).

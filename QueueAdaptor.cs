@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace OhioState.Collections
+namespace CrawfisSoftware.Collections
 {
     /// <summary>
     /// A wrapper that adapts a <typeparamref name="Queue{T}"/> to a 

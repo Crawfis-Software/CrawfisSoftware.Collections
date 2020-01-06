@@ -13,7 +13,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 
-namespace OhioState.Collections
+namespace CrawfisSoftware.Collections
 {
     /// <summary>
     /// An implementation of a Heap data structure.

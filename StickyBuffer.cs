@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace OhioState.Collections
+namespace CrawfisSoftware.Collections
 {
     /// <summary>
     /// Holds a sticky current state. Basically it is a RingBuffer with one and only one item. 

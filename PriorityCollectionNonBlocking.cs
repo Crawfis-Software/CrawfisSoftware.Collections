@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace OhioState.Collections
+namespace CrawfisSoftware.Collections
 {
     /// <summary>
     /// A thread-safe, but non-blocking wrapper on a <typeparamref name="IPriorityQUeue{T}"/>. 

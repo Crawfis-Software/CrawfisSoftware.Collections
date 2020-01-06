@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace OhioState.Collections
+namespace CrawfisSoftware.Collections
 {
     /// <summary>
     /// Contains two buffers that can be swapped when needed.
