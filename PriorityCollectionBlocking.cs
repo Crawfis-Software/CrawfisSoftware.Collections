@@ -1,5 +1,4 @@
-﻿using System;
-using System.Threading;
+﻿using System.Threading;
 
 namespace CrawfisSoftware.Collections
 {
@@ -44,7 +43,7 @@ namespace CrawfisSoftware.Collections
         /// <remarks>This routine is thread-safe.</remarks>
         public void Quit()
         {
-            lock(buffer)
+            lock (buffer)
             {
                 quitting = true;
                 Monitor.PulseAll(buffer);
@@ -61,7 +60,7 @@ namespace CrawfisSoftware.Collections
         public T GetNext()
         {
             T item;
-            lock(buffer)
+            lock (buffer)
             {
                 while (!quitting && (buffer.Count == 0))
                 {
@@ -90,7 +89,7 @@ namespace CrawfisSoftware.Collections
         public T Peek()
         {
             T item;
-            lock(buffer)
+            lock (buffer)
             {
                 while (!quitting && (buffer.Count == 0))
                 {
@@ -108,7 +107,7 @@ namespace CrawfisSoftware.Collections
         /// <remarks>This routine is thread-safe.</remarks>
         public void Put(T item)
         {
-            lock(buffer)
+            lock (buffer)
             {
                 while (!quitting && buffer.IsFull())
                 {
@@ -126,7 +125,7 @@ namespace CrawfisSoftware.Collections
         /// <remarks>This routine is thread-safe.</remarks>
         public bool IsFull()
         {
-            lock(buffer)
+            lock (buffer)
             {
                 return (buffer.IsFull());
             }
@@ -138,7 +137,7 @@ namespace CrawfisSoftware.Collections
         /// <remarks>This routine is thread-safe.</remarks>
         public void Clear()
         {
-            lock(buffer)
+            lock (buffer)
             {
                 buffer.Clear();
                 Monitor.PulseAll(buffer);

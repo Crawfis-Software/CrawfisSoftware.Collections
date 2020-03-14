@@ -49,7 +49,7 @@ namespace CrawfisSoftware.Collections
         /// <code source="..\..\Examples\ExampleLibraryCSharp\DataStructures\General\HeapExamples.cs" region="ConstructorCapacity" lang="cs" title="The following example shows how to use the capacity constructor."/>
         /// <code source="..\..\Examples\ExampleLibraryVB\DataStructures\General\HeapExamples.vb" region="ConstructorCapacity" lang="vbnet" title="The following example shows how to use the capacity constructor."/>
         /// </example>
-        public Heap( int capacity ) : this(capacity, Comparer<T>.Default) { }
+        public Heap(int capacity) : this(capacity, Comparer<T>.Default) { }
 
         /// <summary>
         /// Initializes a new instance of the <see cref="Heap{T}"/> class.
@@ -60,7 +60,7 @@ namespace CrawfisSoftware.Collections
         /// <code source="..\..\Examples\ExampleLibraryCSharp\DataStructures\General\HeapExamples.cs" region="ConstructorComparer" lang="cs" title="The following example shows how to use the comparer constructor."/>
         /// <code source="..\..\Examples\ExampleLibraryVB\DataStructures\General\HeapExamples.vb" region="ConstructorComparer" lang="vbnet" title="The following example shows how to use the comparer constructor."/>
         /// </example>
-        public Heap( IComparer<T> comparer )
+        public Heap(IComparer<T> comparer)
         {
             //Guard.ArgumentNotNull(comparer, "comparer");
 
@@ -76,7 +76,7 @@ namespace CrawfisSoftware.Collections
         /// <param name="capacity">The initial capacity of the Heap.</param>
         /// <param name="comparer">The comparer to use.</param>
         /// <exception cref="ArgumentNullException"><paramref name="comparer"/> is a null reference (<c>Nothing</c> in Visual Basic).</exception>
-        public Heap( int capacity, IComparer<T> comparer )
+        public Heap(int capacity, IComparer<T> comparer)
         {
             //Guard.ArgumentNotNull(comparer, "comparer");
 
@@ -206,7 +206,7 @@ namespace CrawfisSoftware.Collections
         /// <code source="..\..\Examples\ExampleLibraryCSharp\DataStructures\General\HeapExamples.cs" region="Contains" lang="cs" title="The following example shows how to use the Contains method."/>
         /// <code source="..\..\Examples\ExampleLibraryVB\DataStructures\General\HeapExamples.vb" region="Contains" lang="vbnet" title="The following example shows how to use the Contains method."/>
         /// </example>
-        public bool Contains( T item )
+        public bool Contains(T item)
         {
             return data.Contains(item);
         }
@@ -223,7 +223,7 @@ namespace CrawfisSoftware.Collections
         /// <code source="..\..\Examples\ExampleLibraryCSharp\DataStructures\General\HeapExamples.cs" region="CopyTo" lang="cs" title="The following example shows how to use the CopyTo method."/>
         /// <code source="..\..\Examples\ExampleLibraryVB\DataStructures\General\HeapExamples.vb" region="CopyTo" lang="vbnet" title="The following example shows how to use the CopyTo method."/>
         /// </example>
-        public void CopyTo( T[] array, int arrayIndex )
+        public void CopyTo(T[] array, int arrayIndex)
         {
             #region Validation
 
@@ -268,7 +268,7 @@ namespace CrawfisSoftware.Collections
         /// <code source="..\..\Examples\ExampleLibraryCSharp\DataStructures\General\HeapExamples.cs" region="Add" lang="cs" title="The following example shows how to use the Add method."/>
         /// <code source="..\..\Examples\ExampleLibraryVB\DataStructures\General\HeapExamples.vb" region="Add" lang="vbnet" title="The following example shows how to use the Add method."/>
         /// </example>
-        public void Add( T item )
+        public void Add(T item)
         {
             // Add a dummy to the end of the list (it will be replaced)
             data.Add(default(T));
@@ -291,7 +291,7 @@ namespace CrawfisSoftware.Collections
         /// true if item was successfully removed from the <see cref="ICollection{T}"/>; otherwise, false. This method also returns false if item is not found in the original <see cref="ICollection{T}"/>.
         /// </returns>
         /// <exception cref="NotSupportedException">Always.</exception>
-        bool ICollection<T>.Remove( T item )
+        bool ICollection<T>.Remove(T item)
         {
             throw new NotSupportedException();
         }

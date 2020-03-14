@@ -1,6 +1,4 @@
-﻿using System;
-
-namespace CrawfisSoftware.Collections
+﻿namespace CrawfisSoftware.Collections
 {
     /// <summary>
     /// Contains two buffers that can be swapped when needed.
@@ -49,18 +47,18 @@ namespace CrawfisSoftware.Collections
         /// <remarks>This routine is thread-safe under the single use-case this class is designed for.</remarks>
         public void SwapBuffers(bool isMaster, bool blockMaster)
         {
-			if( isMaster )
-			{
-				// Debug statement:
-				//    ASSERT_EQUAL(masterThreadID,currentThreadID);
-				if( !blockMaster )
-				{
-					MasterSwap();
-				}
-				TryMasterSwap();
-			}
+            if (isMaster)
+            {
+                // Debug statement:
+                //    ASSERT_EQUAL(masterThreadID,currentThreadID);
+                if (!blockMaster)
+                {
+                    MasterSwap();
+                }
+                TryMasterSwap();
+            }
 
-			SlaveSwap();
+            SlaveSwap();
         }
 
         /// <summary>
@@ -98,7 +96,7 @@ namespace CrawfisSoftware.Collections
         /// </summary>
         /// <remarks>This routine is thread-safe under the single use-case this class is designed for.</remarks>
         public T Front
-        { 
+        {
             get { return front; }
         }
         /// <summary>
