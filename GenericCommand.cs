@@ -39,7 +39,7 @@ namespace CrawfisSoftware.Collections
 
         #region Member variables
         private T receiver;
-        private Action<T>  commandToExecute;
+        private Action<T> commandToExecute;
         #endregion
     }
 }

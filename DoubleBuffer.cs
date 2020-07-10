@@ -1,6 +1,4 @@
-﻿using System;
-
-namespace CrawfisSoftware.Collections
+﻿namespace CrawfisSoftware.Collections
 {
     /// <summary>
     /// Contains two buffers that can be swapped when needed. Actually, they can be any type of class.
@@ -41,7 +39,7 @@ namespace CrawfisSoftware.Collections
         /// Get the current front buffer.
         /// </summary>
         public T Front
-        { 
+        {
             get { return front; }
         }
         /// <summary>

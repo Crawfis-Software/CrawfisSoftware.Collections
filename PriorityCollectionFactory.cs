@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-
-namespace CrawfisSoftware.Collections
+﻿namespace CrawfisSoftware.Collections
 {
     /// <summary>
     /// Provides a Factory Method to construct a concrete 

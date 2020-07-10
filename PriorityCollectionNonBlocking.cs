@@ -1,6 +1,4 @@
-﻿using System;
-
-namespace CrawfisSoftware.Collections
+﻿namespace CrawfisSoftware.Collections
 {
     /// <summary>
     /// A thread-safe, but non-blocking wrapper on a <typeparamref name="IPriorityQUeue{T}"/>. 
@@ -41,7 +39,7 @@ namespace CrawfisSoftware.Collections
         /// <remarks>This routine is thread-safe.</remarks>
         public void Clear()
         {
-            lock(buffer)
+            lock (buffer)
                 buffer.Clear();
         }
         /// <summary>
@@ -50,7 +48,7 @@ namespace CrawfisSoftware.Collections
         /// <remarks>This routine is thread-safe.</remarks>
         public int Count
         {
-            get { lock(buffer) return buffer.Count; }
+            get { lock (buffer) return buffer.Count; }
         }
         /// <summary>
         /// Removes the next item from the collection.
@@ -59,7 +57,7 @@ namespace CrawfisSoftware.Collections
         /// <remarks>This routine is thread-safe.</remarks>
         public T GetNext()
         {
-            lock(buffer)
+            lock (buffer)
                 return buffer.GetNext();
         }
 
@@ -71,7 +69,7 @@ namespace CrawfisSoftware.Collections
         /// <remarks>This routine is thread-safe.</remarks>
         public T Peek()
         {
-            lock(buffer)
+            lock (buffer)
                 return buffer.Peek();
         }
 
@@ -82,7 +80,7 @@ namespace CrawfisSoftware.Collections
         /// <remarks>This routine is thread-safe.</remarks>
         public void Put(T item)
         {
-            lock(buffer)
+            lock (buffer)
                 buffer.Put(item);
         }
 
@@ -93,7 +91,7 @@ namespace CrawfisSoftware.Collections
         /// <remarks>This routine is thread-safe.</remarks>
         public bool IsFull()
         {
-            lock(buffer)
+            lock (buffer)
             {
                 return (buffer.IsFull());
             }
