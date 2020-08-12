@@ -38,8 +38,8 @@ namespace CrawfisSoftware.Collections
         #endregion
 
         #region Member variables
-        private T receiver;
-        private Action<T> commandToExecute;
+        private readonly T receiver;
+        private readonly Action<T> commandToExecute;
         #endregion
     }
 }

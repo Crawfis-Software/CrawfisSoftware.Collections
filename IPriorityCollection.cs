@@ -1,3 +1,4 @@
+[assembly: System.CLSCompliant(true)]
 namespace CrawfisSoftware.Collections
 {
     /// <summary>

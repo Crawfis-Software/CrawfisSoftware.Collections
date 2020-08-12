@@ -5,7 +5,7 @@ using System.Runtime.InteropServices;
 // set of attributes. Change these attribute values to modify the information
 // associated with an assembly.
 [assembly: AssemblyTitle("Collections")]
-[assembly: AssemblyDescription("")]
+[assembly: AssemblyDescription("Common interface for collections, including Queues, Stacks and Multithreaded buffers.")]
 [assembly: AssemblyConfiguration("")]
 [assembly: AssemblyCompany("Crawfis Software")]
 [assembly: AssemblyProduct("Collections")]

@@ -4,7 +4,7 @@
     /// A thread-safe, but non-blocking wrapper on a <typeparamref name="IPriorityQUeue{T}"/>. 
     /// </summary>
     /// <typeparam name="T">Specifies the type of elements in the collection.</typeparam>
-    /// <seealso cref="PriorityQueueBlocking{T}"/>
+    /// <seealso cref="CrawfisSoftware.Collections.PriorityQueueBlocking{T}"/>
     /// <remarks>This class is thread-safe.</remarks>
     public class PriorityCollectionNonBlocking<T> : IPriorityCollection<T>
     {
@@ -99,8 +99,8 @@
         #endregion
 
         #region Member Variables
-        private IPriorityCollection<T> buffer;
-        private static int defaultCapacity = 128;
+        private readonly IPriorityCollection<T> buffer;
+        private const int defaultCapacity = 128;
         #endregion
     }
 }

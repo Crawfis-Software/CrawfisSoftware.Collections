@@ -4,7 +4,7 @@ namespace CrawfisSoftware.Collections
 {
     /// <summary>
     /// Represents a first-in, first-out collection of objects. It is based on
-    /// a concrete implementation of the <typeparamref name="IPriorityCollection{T}"/> 
+    /// a concrete implementation of the <typeparamref name="CrawfisSoftware.Collections.IPriorityCollection{T}"/> 
     /// interface. This class
     /// blocks the thread when adding an item (enqueue) if the buffer is full, and
     /// blocks the thread when removing an item (dequeue) if the buffer is empty.
@@ -16,7 +16,7 @@ namespace CrawfisSoftware.Collections
     {
         #region Constructors
         /// <summary>
-        /// Initializes a new instance of the <typeparamref name="PriorityQueueBlocking{T}"/> 
+        /// Initializes a new instance of the PriorityQueueBlocking{T}"
         /// class that is empty and has the default initial capacity.
         /// </summary>
         public PriorityCollectionBlocking() : this("RingBuffer", defaultCapacity)
@@ -24,12 +24,11 @@ namespace CrawfisSoftware.Collections
         }
 
         /// <summary>
-        /// Initializes a new instance of the <typeparamref name="PriorityQueueBlocking{T}"/> 
+        /// Initializes a new instance of the PriorityQueueBlocking{T}"
         /// class that is empty and has the specified initial capacity.
         /// </summary>
         /// <param name="bufferType">A string descriptor for the buffer type.</param>
-        /// <param name="capacity">The initial number of elements that the 
-        /// <typeparamref name="PriorityQueueBlocking{T}"/> can contain.</param>
+        /// <param name="capacity">The initial number of elements that the PriorityQueueBlocking{T} can contain.</param>
         /// <seealso cref="PriorityQueueFactory"/>
         public PriorityCollectionBlocking(string bufferType, int capacity)
         {
@@ -155,10 +154,10 @@ namespace CrawfisSoftware.Collections
         #endregion
 
         #region Member variables
-        private IPriorityCollection<T> buffer;
+        private readonly IPriorityCollection<T> buffer;
         private bool quitting = false;
-        private static int sleepTime = 256;
-        private static int defaultCapacity = 128;
+        private const int sleepTime = 256;
+        private const int defaultCapacity = 128;
         #endregion
 
     }
