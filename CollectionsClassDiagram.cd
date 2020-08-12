@@ -1,0 +1,109 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1" MembersFormat="NameAndType">
+  <Class Name="CrawfisSoftware.Collections.DoubleBuffer&lt;T&gt;">
+    <Position X="3.75" Y="4.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AQAAEAEAABAAAAAAAAAAAAAAAAAAAAAAkAAAAAAAIAA=</HashCode>
+      <FileName>DoubleBuffer.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="CrawfisSoftware.Collections.DoubleBufferGated&lt;T&gt;">
+    <Position X="5.5" Y="4.75" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AQAAEAEAABAAAQCAAAAAAAAAAAAAIAAAkAAAAAAAIAA=</HashCode>
+      <FileName>DoubleBufferGated.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="CrawfisSoftware.Collections.GenericCommand&lt;T&gt;">
+    <Position X="7.75" Y="4.75" Width="1.75" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAABAAAAAAAAAQ=</HashCode>
+      <FileName>GenericCommand.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="CrawfisSoftware.Collections.Heap&lt;T&gt;" Collapsed="true">
+    <Position X="0.5" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAIgAAAAAAAAADAQAAAAAAQAAAAAAAAEIAQQAABQIAA=</HashCode>
+      <FileName>Heap.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="CrawfisSoftware.Collections.HeapAdaptor&lt;T&gt;" Collapsed="true">
+    <Position X="0.75" Y="3.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAEAAAAAAAAAAAAAAAAAAIIAAAAAAAAAAg=</HashCode>
+      <FileName>HeapAdaptor.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="CrawfisSoftware.Collections.PriorityCollectionBlocking&lt;T&gt;" BaseTypeListCollapsed="true">
+    <Position X="9.75" Y="3.25" Width="2.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAQAAAAMAAAAAAAAABQAAAAAAAIIAABAAABAAQg=</HashCode>
+      <FileName>PriorityCollectionBlocking.cs</FileName>
+    </TypeIdentifier>
+    <ShowAsAssociation>
+      <Field Name="buffer" />
+    </ShowAsAssociation>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="CrawfisSoftware.Collections.PriorityCollectionFactory">
+    <Position X="0.5" Y="4.75" Width="3" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>PriorityCollectionFactory.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="CrawfisSoftware.Collections.PriorityCollectionNonBlocking&lt;T&gt;" BaseTypeListCollapsed="true">
+    <Position X="12.5" Y="3.25" Width="2.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAEAAAAAAAAABQAAAAAAAIIAABAAABAAAg=</HashCode>
+      <FileName>PriorityCollectionNonBlocking.cs</FileName>
+    </TypeIdentifier>
+    <ShowAsAssociation>
+      <Field Name="buffer" />
+    </ShowAsAssociation>
+    <Lollipop Position="0.221" />
+  </Class>
+  <Class Name="CrawfisSoftware.Collections.QueueAdaptor&lt;T&gt;" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="4.25" Y="3.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIIAAAAAAAAAAg=</HashCode>
+      <FileName>QueueAdaptor.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="CrawfisSoftware.Collections.RingBuffer&lt;T&gt;" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="7.75" Y="3.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>ACBAAAQAABAEABAQAAIACBQAIAAABAIIAARAAABQIAg=</HashCode>
+      <FileName>RingBuffer.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="CrawfisSoftware.Collections.StackAdaptor&lt;T&gt;" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="2.5" Y="3.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIIAAAAAAAAAAg=</HashCode>
+      <FileName>StackAdaptor.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="CrawfisSoftware.Collections.StickyBuffer&lt;T&gt;" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="6" Y="3.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAEAAAAAAQAAAQAAAAAAAIIAAAAAABAAAg=</HashCode>
+      <FileName>StickyBuffer.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Interface Name="CrawfisSoftware.Collections.IPriorityCollection&lt;T&gt;">
+    <Position X="4.5" Y="0.5" Width="3" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAEAAAAAAAAAAQAAAAAAAIIAAAAAABAAAg=</HashCode>
+      <FileName>IPriorityCollection.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>
