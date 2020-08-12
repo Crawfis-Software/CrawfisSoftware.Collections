@@ -4,7 +4,7 @@ using System.Collections.Generic;
 namespace CrawfisSoftware.Collections
 {
     /// <summary>
-    /// A wrapper that adapts a <typeparamref name="Heap{T}"/> to a 
+    /// A wrapper that adapts a <typeparamref name="CrawfisSoftware.Collections.Heap{T}"/> to a 
     /// <typeparamref name="IPriorityCollection{T}"/>.
     /// </summary>
     /// <typeparam name="T">The type of the elements in the collection.</typeparam>

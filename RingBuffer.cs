@@ -31,7 +31,7 @@ namespace CrawfisSoftware.Collections
         public RingBuffer(int capacity)
         {
             if (capacity < 1)
-                throw new ArgumentOutOfRangeException("Capacity must be at least one.");
+                throw new ArgumentOutOfRangeException(nameof(capacity), capacity, "The parameter capacity must be at least one.");
             this.capacity = capacity;
             buffer = new T[capacity];
         }

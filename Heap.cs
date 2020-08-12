@@ -226,9 +226,8 @@ namespace CrawfisSoftware.Collections
         public void CopyTo(T[] array, int arrayIndex)
         {
             #region Validation
-
-            //Guard.ArgumentNotNull(array, "array");
-
+            if(array == null)
+                throw new ArgumentException("Cannot copy to an empty array!");
             if ((array.Length - arrayIndex) < Count)
             {
                 //throw new ArgumentException(Resources.NotEnoughSpaceInTargetArray, "array");
@@ -278,7 +277,7 @@ namespace CrawfisSoftware.Collections
             while ((counter > 1) && (comparerToUse.Compare(data[counter / 2], item) > 0))
             {
                 data[counter] = data[counter / 2];
-                counter = counter / 2;
+                counter /= 2;
             }
 
             data[counter] = item;
