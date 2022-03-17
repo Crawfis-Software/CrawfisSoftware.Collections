@@ -19,7 +19,6 @@ namespace CrawfisSoftware.Collections
     /// An implementation of a Heap data structure.
     /// </summary>
     /// <typeparam name="T">The type of item stored in the heap.</typeparam>
-    [SuppressMessage("Microsoft.Naming", "CA1710:IdentifiersShouldHaveCorrectSuffix")]
     [Serializable]
     public class Heap<T> : ICollection<T>
     {
