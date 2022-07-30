@@ -74,7 +74,11 @@ namespace CrawfisSoftware.Collections
             buffer[++rear] = item;
             numItems++;
             if (numItems > capacity)
-                Dequeue();
+            {
+                //Dequeue();
+                front++;
+                numItems--;
+            }
         }
 
         /// <summary>
