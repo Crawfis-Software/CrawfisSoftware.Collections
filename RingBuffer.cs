@@ -69,16 +69,14 @@ namespace CrawfisSoftware.Collections
         /// <remarks>This routine is not thread-safe.</remarks>
         public void Enqueue(T item)
         {
+            if (numItems >= capacity)
+            {
+                Dequeue();
+            }
             if (rear == (capacity - 1))
                 rear = -1;
             buffer[++rear] = item;
             numItems++;
-            if (numItems > capacity)
-            {
-                //Dequeue();
-                front++;
-                numItems--;
-            }
         }
 
         /// <summary>
