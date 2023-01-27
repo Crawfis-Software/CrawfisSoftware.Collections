@@ -41,7 +41,7 @@ namespace CrawfisSoftware.Collections
         /// </summary>
         /// <param name="possibleFiniteSet">A stream of objects of type T.</param>
         /// <returns>An infinite stream with the finiteSet repeated.</returns>
-        /// <seealso cref="TakeWithRepeats(int, IEnumerable{T})"/>
+        /// <seealso cref="TakeWithRepeats()"/>
         public static IEnumerable<T> MakeInfinite<T>(this IEnumerable<T> possibleFiniteSet)
         {
             while (true)
@@ -57,8 +57,9 @@ namespace CrawfisSoftware.Collections
         /// Returns either a finite set or the first N items
         /// </summary>
         /// <param name="stream">A stream of objects of type T.</param>
+        /// <param name="maxSetSize">Limit the resulting output to this size. Default is 1,000.</param>
         /// <returns>A finite stream.</returns>
-        /// <seealso cref="TakeWithRepeats(IEnumerable{T}, int)"/>
+        /// <seealso cref="TakeWithRepeats()"/>
         public static IEnumerable<T> MakeFinite<T>(this IEnumerable<T> stream, int maxSetSize = 1000)
         {
             int count = 0;
