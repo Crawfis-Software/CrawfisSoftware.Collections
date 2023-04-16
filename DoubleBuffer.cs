@@ -15,7 +15,7 @@
         /// </summary>
         /// <param name="buffer1">The first buffer. Initially the front buffer.</param>
         /// <param name="buffer2">The second buffer. Initially the back buffer.</param>
-        DoubleBuffer(T buffer1, T buffer2)
+        public DoubleBuffer(T buffer1, T buffer2)
         {
             this.buffer1 = buffer1;
             this.buffer2 = buffer2;
