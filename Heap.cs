@@ -34,20 +34,12 @@ namespace CrawfisSoftware.Collections
         /// <summary>
         /// Initializes a new instance of the <see cref="Heap{T}"/> class.
         /// </summary>
-        /// <example>
-        /// <code source="..\..\Examples\ExampleLibraryCSharp\DataStructures\General\HeapExamples.cs" region="Constructor" lang="cs" title="The following example shows how to use the default constructor."/>
-        /// <code source="..\..\Examples\ExampleLibraryVB\DataStructures\General\HeapExamples.vb" region="Constructor" lang="vbnet" title="The following example shows how to use the default constructor."/>
-        /// </example>
         public Heap() : this(Comparer<T>.Default) { }
 
         /// <summary>
         /// Initializes a new instance of the <see cref="Heap{T}"/> class.
         /// </summary>
         /// <param name="capacity">The capacity.</param>
-        /// <example>
-        /// <code source="..\..\Examples\ExampleLibraryCSharp\DataStructures\General\HeapExamples.cs" region="ConstructorCapacity" lang="cs" title="The following example shows how to use the capacity constructor."/>
-        /// <code source="..\..\Examples\ExampleLibraryVB\DataStructures\General\HeapExamples.vb" region="ConstructorCapacity" lang="vbnet" title="The following example shows how to use the capacity constructor."/>
-        /// </example>
         public Heap(int capacity) : this(capacity, Comparer<T>.Default) { }
 
         /// <summary>
@@ -55,10 +47,6 @@ namespace CrawfisSoftware.Collections
         /// </summary>
         /// <param name="comparer">The comparer to use.</param>
         /// <exception cref="ArgumentNullException"><paramref name="comparer"/> is a null reference (<c>Nothing</c> in Visual Basic).</exception>
-        /// <example>
-        /// <code source="..\..\Examples\ExampleLibraryCSharp\DataStructures\General\HeapExamples.cs" region="ConstructorComparer" lang="cs" title="The following example shows how to use the comparer constructor."/>
-        /// <code source="..\..\Examples\ExampleLibraryVB\DataStructures\General\HeapExamples.vb" region="ConstructorComparer" lang="vbnet" title="The following example shows how to use the comparer constructor."/>
-        /// </example>
         public Heap(IComparer<T> comparer)
         {
             //Guard.ArgumentNotNull(comparer, "comparer");
@@ -94,10 +82,6 @@ namespace CrawfisSoftware.Collections
         /// </summary>
         /// <returns>The value of the root of the Heap.</returns>
         /// <exception cref="InvalidOperationException">The <see cref="Heap{T}"/> is empty.</exception>
-        /// <example>
-        /// <code source="..\..\Examples\ExampleLibraryCSharp\DataStructures\General\HeapExamples.cs" region="Root" lang="cs" title="The following example shows how to use the Root property."/>
-        /// <code source="..\..\Examples\ExampleLibraryVB\DataStructures\General\HeapExamples.vb" region="Root" lang="vbnet" title="The following example shows how to use the Root property."/>
-        /// </example>
         public T Root
         {
             get
@@ -121,10 +105,6 @@ namespace CrawfisSoftware.Collections
         /// </summary>
         /// <returns>The value contained in the root of the Heap.</returns>
         /// <exception cref="InvalidOperationException">The <see cref="Heap{T}"/> is empty.</exception>
-        /// <example>
-        /// <code source="..\..\Examples\ExampleLibraryCSharp\DataStructures\General\HeapExamples.cs" region="RemoveRoot" lang="cs" title="The following example shows how to use the RemoveRoot method."/>
-        /// <code source="..\..\Examples\ExampleLibraryVB\DataStructures\General\HeapExamples.vb" region="RemoveRoot" lang="vbnet" title="The following example shows how to use the RemoveRoot method."/>
-        /// </example>
         public T RemoveRoot()
         {
             #region Validation
@@ -201,10 +181,6 @@ namespace CrawfisSoftware.Collections
         /// <returns>
         /// true if item is found in the <see cref="ICollection{T}"/>; otherwise, false.
         /// </returns>
-        /// <example>
-        /// <code source="..\..\Examples\ExampleLibraryCSharp\DataStructures\General\HeapExamples.cs" region="Contains" lang="cs" title="The following example shows how to use the Contains method."/>
-        /// <code source="..\..\Examples\ExampleLibraryVB\DataStructures\General\HeapExamples.vb" region="Contains" lang="vbnet" title="The following example shows how to use the Contains method."/>
-        /// </example>
         public bool Contains(T item)
         {
             return data.Contains(item);
@@ -218,10 +194,6 @@ namespace CrawfisSoftware.Collections
         /// <exception cref="ArgumentOutOfRangeException"><paramref name="arrayIndex"/> is less than 0.</exception>
         /// <exception cref="ArgumentNullException"><paramref name="array"/> is a null reference (<c>Nothing</c> in Visual Basic).</exception>
         /// <exception cref="ArgumentException"><paramref name="array"/> is multidimensional.-or-<paramref name="arrayIndex"/> is equal to or greater than the length of array.-or-The number of elements in the source <see cref="ICollection{T}"/> is greater than the available space from arrayIndex to the end of the destination array.-or-Type T cannot be cast automatically to the type of the destination array.</exception>
-        /// <example>
-        /// <code source="..\..\Examples\ExampleLibraryCSharp\DataStructures\General\HeapExamples.cs" region="CopyTo" lang="cs" title="The following example shows how to use the CopyTo method."/>
-        /// <code source="..\..\Examples\ExampleLibraryVB\DataStructures\General\HeapExamples.vb" region="CopyTo" lang="vbnet" title="The following example shows how to use the CopyTo method."/>
-        /// </example>
         public void CopyTo(T[] array, int arrayIndex)
         {
             #region Validation
@@ -245,10 +217,6 @@ namespace CrawfisSoftware.Collections
         /// Gets the number of elements contained in the <see cref="ICollection"/>.
         /// </summary>
         /// <returns>The number of elements contained in the <see cref="ICollection"/>.</returns>
-        /// <example>
-        /// <code source="..\..\Examples\ExampleLibraryCSharp\DataStructures\General\HeapExamples.cs" region="Count" lang="cs" title="The following example shows how to use the Count property."/>
-        /// <code source="..\..\Examples\ExampleLibraryVB\DataStructures\General\HeapExamples.vb" region="Count" lang="vbnet" title="The following example shows how to use the Count property."/>
-        /// </example>
         public int Count
         {
             get
@@ -262,10 +230,6 @@ namespace CrawfisSoftware.Collections
         /// </summary>
         /// <param name="item">The object to add to the <see cref="ICollection{T}"/>.</param>
         /// <exception cref="NotSupportedException">The <see cref="ICollection{T}"/> is read-only.</exception>
-        /// <example>
-        /// <code source="..\..\Examples\ExampleLibraryCSharp\DataStructures\General\HeapExamples.cs" region="Add" lang="cs" title="The following example shows how to use the Add method."/>
-        /// <code source="..\..\Examples\ExampleLibraryVB\DataStructures\General\HeapExamples.vb" region="Add" lang="vbnet" title="The following example shows how to use the Add method."/>
-        /// </example>
         public void Add(T item)
         {
             // Add a dummy to the end of the list (it will be replaced)
@@ -300,10 +264,6 @@ namespace CrawfisSoftware.Collections
         /// <returns>
         /// A <see cref="IEnumerator{T}"/> that can be used to iterate through the collection.
         /// </returns>
-        /// <example>
-        /// <code source="..\..\Examples\ExampleLibraryCSharp\DataStructures\General\HeapExamples.cs" region="GetEnumerator" lang="cs" title="The following example shows how to use the GetEnumerator method."/>
-        /// <code source="..\..\Examples\ExampleLibraryVB\DataStructures\General\HeapExamples.vb" region="GetEnumerator" lang="vbnet" title="The following example shows how to use the GetEnumerator method."/>
-        /// </example>
         public IEnumerator<T> GetEnumerator()
         {
             for (int i = 1; i < data.Count; i++)
@@ -315,10 +275,6 @@ namespace CrawfisSoftware.Collections
         /// <summary>
         /// Clears all the objects in this instance.
         /// </summary>
-        /// <example>
-        /// <code source="..\..\Examples\ExampleLibraryCSharp\DataStructures\General\HeapExamples.cs" region="Clear" lang="cs" title="The following example shows how to use the Clear method."/>
-        /// <code source="..\..\Examples\ExampleLibraryVB\DataStructures\General\HeapExamples.vb" region="Clear" lang="vbnet" title="The following example shows how to use the Clear method."/>
-        /// </example>
         public void Clear()
         {
             data.RemoveRange(1, data.Count - 1); // Clears all objects in this instance except the first dummy one.
@@ -331,10 +287,6 @@ namespace CrawfisSoftware.Collections
         /// <value>
         /// 	<c>true</c> if this instance is read only; otherwise, <c>false</c>.
         /// </value>
-        /// <example>
-        /// <code source="..\..\Examples\ExampleLibraryCSharp\DataStructures\General\HeapExamples.cs" region="IsReadOnly" lang="cs" title="The following example shows how to use the IsReadOnly property."/>
-        /// <code source="..\..\Examples\ExampleLibraryVB\DataStructures\General\HeapExamples.vb" region="IsReadOnly" lang="vbnet" title="The following example shows how to use the IsReadOnly property."/>
-        /// </example>
         public bool IsReadOnly
         {
             get

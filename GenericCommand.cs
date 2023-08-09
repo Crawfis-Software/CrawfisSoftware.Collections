@@ -29,7 +29,7 @@ namespace CrawfisSoftware.Collections
 
         #region Public interface
         /// <summary>
-        /// Perform the command, passing in the reciever.
+        /// Perform the command, passing in the receiver.
         /// </summary>
         public void Execute()
         {
