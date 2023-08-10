@@ -45,7 +45,7 @@ namespace CrawfisSoftware.Collections
         public T Dequeue()
         {
             if (numItems == 0)
-                throw new InvalidOperationException("The ringbuffer is empty, can not dequeue.");
+                throw new InvalidOperationException("The ring buffer is empty, can not dequeue.");
 
             // Copy the item over and release the buffer instance.
             T item = buffer[front];
@@ -210,7 +210,7 @@ namespace CrawfisSoftware.Collections
         public T Peek()
         {
             if (numItems == 0)
-                throw new InvalidOperationException("The ringbuffer is empty, can not peek.");
+                throw new InvalidOperationException("The ring buffer is empty, can not peek.");
             return buffer[front];
         }
 

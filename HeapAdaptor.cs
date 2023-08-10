@@ -13,7 +13,7 @@ namespace CrawfisSoftware.Collections
     {
         #region Constructors
         /// <summary>
-        /// Constructor specifying an inital size and an <typeparamref name="IComparer{T}"/>.
+        /// Constructor specifying an initial size and an <typeparamref name="IComparer{T}"/>.
         /// </summary>
         /// <param name="capacity">The initial number of elements that the 
         /// <typeparamref name="HeapAdaptor{T}"/> can contain.</param>

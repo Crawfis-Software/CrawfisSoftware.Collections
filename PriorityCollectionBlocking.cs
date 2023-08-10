@@ -68,7 +68,7 @@ namespace CrawfisSoftware.Collections
                 //
                 // What to do now if we are quitting? If the application using this
                 // expects a put for every get, we should not return a default T.
-                // Give the system time to wrap up. May still throw an exeption in the
+                // Give the system time to wrap up. May still throw an exception in the
                 // GetNext call.
                 //
                 // TODO: Handle quit better. Note that we currently have the lock.
