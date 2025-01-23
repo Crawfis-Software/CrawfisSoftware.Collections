@@ -28,7 +28,7 @@ namespace CrawfisSoftware.Collections
             get { return array2D[column, row]; }
             set
             {
-                ValueChanged?.Invoke(row, column, value, array2D[row, column]);
+                ValueChanged?.Invoke(row, column, value, array2D[column, row]);
                 array2D[column, row] = value;
             }
         }
