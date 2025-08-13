@@ -11,25 +11,24 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Diagnostics.CodeAnalysis;
 
 namespace CrawfisSoftware.Collections
 {
     /// <summary>
-    /// An implementation of a Heap data structure.
+    /// An implementation of a binary heap data structure.
     /// </summary>
     /// <typeparam name="T">The type of item stored in the heap.</typeparam>
     [Serializable]
     public class Heap<T> : ICollection<T>
     {
-        #region Globals
+        #region Fields
 
-        private readonly List<T> data;
-        private IComparer<T> comparerToUse;
+        private readonly List<T> _data;
+        private IComparer<T> _comparerToUse;
 
         #endregion
 
-        #region Construction
+        #region Constructors
 
         /// <summary>
         /// Initializes a new instance of the <see cref="Heap{T}"/> class.
@@ -37,92 +36,98 @@ namespace CrawfisSoftware.Collections
         public Heap() : this(Comparer<T>.Default) { }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="Heap{T}"/> class.
+        /// Initializes a new instance of the <see cref="Heap{T}"/> class with a specified capacity.
         /// </summary>
-        /// <param name="capacity">The capacity.</param>
+        /// <param name="capacity">The initial capacity of the heap.</param>
         public Heap(int capacity) : this(capacity, Comparer<T>.Default) { }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="Heap{T}"/> class.
+        /// Initializes a new instance of the <see cref="Heap{T}"/> class with a specified comparer.
         /// </summary>
-        /// <param name="comparer">The comparer to use.</param>
-        /// <exception cref="ArgumentNullException"><paramref name="comparer"/> is a null reference (<c>Nothing</c> in Visual Basic).</exception>
+        /// <param name="comparer">The comparer to use for ordering elements.</param>
+        /// <exception cref="ArgumentNullException">Thrown if <paramref name="comparer"/> is null.</exception>
         public Heap(IComparer<T> comparer)
         {
-            //Guard.ArgumentNotNull(comparer, "comparer");
+            _comparerToUse = comparer ?? throw new ArgumentNullException(nameof(comparer));
 
-            data = new List<T>();
-            data.Add(default(T));  // Add a dummy item so our indexing starts at 1
-
-            comparerToUse = comparer;
+            _data = new List<T>();
+            _data.Add(default); // Add a dummy item so our indexing starts at 1
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="Heap{T}"/> class.
+        /// Initializes a new instance of the <see cref="Heap{T}"/> class with a specified capacity and comparer.
         /// </summary>
-        /// <param name="capacity">The initial capacity of the Heap.</param>
-        /// <param name="comparer">The comparer to use.</param>
-        /// <exception cref="ArgumentNullException"><paramref name="comparer"/> is a null reference (<c>Nothing</c> in Visual Basic).</exception>
+        /// <param name="capacity">The initial capacity of the heap.</param>
+        /// <param name="comparer">The comparer to use for ordering elements.</param>
+        /// <exception cref="ArgumentNullException">Thrown if <paramref name="comparer"/> is null.</exception>
         public Heap(int capacity, IComparer<T> comparer)
         {
-            //Guard.ArgumentNotNull(comparer, "comparer");
+            _comparerToUse = comparer ?? throw new ArgumentNullException(nameof(comparer));
 
-            data = new List<T>(capacity);
-            data.Add(default(T));  // Add a dummy item so our indexing starts at 1
-
-            comparerToUse = comparer;
+            _data = new List<T>(capacity + 1); // +1 for the dummy item
+            _data.Add(default); // Add a dummy item so our indexing starts at 1
         }
 
         #endregion
 
-        #region Public Members
+        #region Properties
 
         /// <summary>
         /// Gets the smallest item in the heap (located at the root).
         /// </summary>
         /// <returns>The value of the root of the Heap.</returns>
-        /// <exception cref="InvalidOperationException">The <see cref="Heap{T}"/> is empty.</exception>
+        /// <exception cref="InvalidOperationException">Thrown if the heap is empty.</exception>
         public T Root
         {
             get
             {
-                #region Validation
-
                 if (Count == 0)
                 {
-                    //throw new InvalidOperationException(Resources.HeapIsEmpty);
                     throw new InvalidOperationException("Heap is empty.");
                 }
 
-                #endregion
-
-                return data[1];
+                return _data[1];
             }
         }
+
+        /// <summary>
+        /// Gets or sets the object used to compare items in the heap.
+        /// </summary>
+        public IComparer<T> ComparerToUse
+        {
+            get => _comparerToUse;
+            set
+            {
+                if (_comparerToUse != value)
+                {
+                    _comparerToUse = value ?? throw new ArgumentNullException(nameof(value));
+                    Clear();
+                }
+            }
+        }
+
+        #endregion
+
+        #region Public Methods
 
         /// <summary>
         /// Removes the smallest item in the heap (located at the root).
         /// </summary>
         /// <returns>The value contained in the root of the Heap.</returns>
-        /// <exception cref="InvalidOperationException">The <see cref="Heap{T}"/> is empty.</exception>
+        /// <exception cref="InvalidOperationException">Thrown if the heap is empty.</exception>
         public T RemoveRoot()
         {
-            #region Validation
-
             if (Count == 0)
             {
-                //throw new InvalidOperationException(Resources.HeapIsEmpty);
                 throw new InvalidOperationException("Heap is empty");
             }
 
-            #endregion
-
             // The minimum item to return.
-            T minimum = data[1];
+            T minimum = _data[1];
 
             // The last item in the heap
-            T last = data[Count];
-            data.RemoveAt(Count);
+            T last = _data[Count];
+            _data.RemoveAt(Count);
 
             // If there's still items left in this heap, re-heapify it.
             if (Count > 0)
@@ -130,145 +135,92 @@ namespace CrawfisSoftware.Collections
                 // Re-heapify the binary tree to conform to the heap property 
                 int counter = 1;
 
-                while ((counter * 2) < (data.Count))
+                while ((counter * 2) < (_data.Count))
                 {
                     int child = counter * 2;
 
-                    if (((child + 1) < (data.Count)) &&
-                        (comparerToUse.Compare(data[child + 1], data[child]) < 0))
+                    if (((child + 1) < (_data.Count)) &&
+                        (_comparerToUse.Compare(_data[child + 1], _data[child]) < 0))
                     {
                         child++;
                     }
 
-                    if (comparerToUse.Compare(last, data[child]) <= 0)
+                    if (_comparerToUse.Compare(last, _data[child]) <= 0)
                     {
                         break;
                     }
 
-                    data[counter] = data[child];
+                    _data[counter] = _data[child];
                     counter = child;
                 }
 
-                data[counter] = last;
+                _data[counter] = last;
             }
 
             return minimum;
         }
 
-        /// <summary>
-        /// Gets or sets the object used to compare to items on the heap.
-        /// </summary>
-        public IComparer<T> ComparerToUse
-        {
-            get { return comparerToUse; }
-            set
-            {
-                if (comparerToUse != value)
-                {
-                    comparerToUse = value;
-                    this.Clear();
-                }
-            }
-        }
-
         #endregion
 
-        #region ICollection<T>
-        /// <summary>
-        /// Determines whether the <see cref="ICollection{T}"/> contains a specific value.
-        /// </summary>
-        /// <param name="item">The object to locate in the <see cref="ICollection{T}"/>.</param>
-        /// <returns>
-        /// true if item is found in the <see cref="ICollection{T}"/>; otherwise, false.
-        /// </returns>
-        public bool Contains(T item)
-        {
-            return data.Contains(item);
-        }
+        #region ICollection<T> Implementation
 
         /// <summary>
-        /// Copies the elements of the <see cref="ICollection{T}"/> to an <see cref="Array"/>, starting at a particular <see cref="Array"/> index.
+        /// Gets the number of elements contained in the <see cref="ICollection{T}"/>.
         /// </summary>
-        /// <param name="array">The one-dimensional <see cref="Array"/> that is the destination of the elements copied from <see cref="ICollection{T}"/>. The <see cref="Array"/> must have zero-based indexing.</param>
-        /// <param name="arrayIndex">The zero-based index in array at which copying begins.</param>
-        /// <exception cref="ArgumentOutOfRangeException"><paramref name="arrayIndex"/> is less than 0.</exception>
-        /// <exception cref="ArgumentNullException"><paramref name="array"/> is a null reference (<c>Nothing</c> in Visual Basic).</exception>
-        /// <exception cref="ArgumentException"><paramref name="array"/> is multidimensional.-or-<paramref name="arrayIndex"/> is equal to or greater than the length of array.-or-The number of elements in the source <see cref="ICollection{T}"/> is greater than the available space from arrayIndex to the end of the destination array.-or-Type T cannot be cast automatically to the type of the destination array.</exception>
-        public void CopyTo(T[] array, int arrayIndex)
-        {
-            #region Validation
-            if(array == null)
-                throw new ArgumentException("Cannot copy to an empty array!");
-            if ((array.Length - arrayIndex) < Count)
-            {
-                //throw new ArgumentException(Resources.NotEnoughSpaceInTargetArray, "array");
-                throw new ArgumentException("There is not enough space in the targeted array.");
-            }
-
-            #endregion
-
-            for (int i = 1; i < data.Count; i++)
-            {
-                array[arrayIndex++] = data[i];
-            }
-        }
+        public int Count => _data.Count - 1;
 
         /// <summary>
-        /// Gets the number of elements contained in the <see cref="ICollection"/>.
+        /// Gets a value indicating whether the <see cref="ICollection{T}"/> is read-only.
         /// </summary>
-        /// <returns>The number of elements contained in the <see cref="ICollection"/>.</returns>
-        public int Count
-        {
-            get
-            {
-                return data.Count - 1;
-            }
-        }
+        public bool IsReadOnly => false;
 
         /// <summary>
         /// Adds an item to the <see cref="ICollection{T}"/>.
         /// </summary>
         /// <param name="item">The object to add to the <see cref="ICollection{T}"/>.</param>
-        /// <exception cref="NotSupportedException">The <see cref="ICollection{T}"/> is read-only.</exception>
         public void Add(T item)
         {
             // Add a dummy to the end of the list (it will be replaced)
-            data.Add(default(T));
+            _data.Add(default);
 
-            int counter = data.Count - 1;
+            int counter = _data.Count - 1;
 
-            while ((counter > 1) && (comparerToUse.Compare(data[counter / 2], item) > 0))
+            while ((counter > 1) && (_comparerToUse.Compare(_data[counter / 2], item) > 0))
             {
-                data[counter] = data[counter / 2];
+                _data[counter] = _data[counter / 2];
                 counter /= 2;
             }
 
-            data[counter] = item;
-        }
-        /// <summary>
-        /// Removes the first occurrence of a specific object from the <see cref="ICollection{T}"/>.
-        /// </summary>
-        /// <param name="item">The object to remove from the <see cref="ICollection{T}"/>.</param>
-        /// <returns>
-        /// true if item was successfully removed from the <see cref="ICollection{T}"/>; otherwise, false. This method also returns false if item is not found in the original <see cref="ICollection{T}"/>.
-        /// </returns>
-        /// <exception cref="NotSupportedException">Always.</exception>
-        bool ICollection<T>.Remove(T item)
-        {
-            throw new NotSupportedException();
+            _data[counter] = item;
         }
 
         /// <summary>
-        /// Returns an enumerator that iterates through the collection.
+        /// Determines whether the <see cref="ICollection{T}"/> contains a specific value.
         /// </summary>
-        /// <returns>
-        /// A <see cref="IEnumerator{T}"/> that can be used to iterate through the collection.
-        /// </returns>
-        public IEnumerator<T> GetEnumerator()
+        /// <param name="item">The object to locate in the <see cref="ICollection{T}"/>.</param>
+        /// <returns>true if item is found in the <see cref="ICollection{T}"/>; otherwise, false.</returns>
+        public bool Contains(T item) => _data.Contains(item);
+
+        /// <summary>
+        /// Copies the elements of the <see cref="ICollection{T}"/> to an <see cref="Array"/>, starting at a particular <see cref="Array"/> index.
+        /// </summary>
+        /// <param name="array">The one-dimensional <see cref="Array"/> that is the destination of the elements copied from <see cref="ICollection{T}"/>.</param>
+        /// <param name="arrayIndex">The zero-based index in array at which copying begins.</param>
+        /// <exception cref="ArgumentNullException">Thrown if <paramref name="array"/> is null.</exception>
+        /// <exception cref="ArgumentException">Thrown if the available space in the destination array is insufficient.</exception>
+        public void CopyTo(T[] array, int arrayIndex)
         {
-            for (int i = 1; i < data.Count; i++)
+            if (array == null)
+                throw new ArgumentNullException(nameof(array));
+
+            if ((array.Length - arrayIndex) < Count)
             {
-                yield return data[i];
+                throw new ArgumentException("There is not enough space in the targeted array.");
+            }
+
+            for (int i = 1; i < _data.Count; i++)
+            {
+                array[arrayIndex++] = _data[i];
             }
         }
 
@@ -277,36 +229,38 @@ namespace CrawfisSoftware.Collections
         /// </summary>
         public void Clear()
         {
-            data.RemoveRange(1, data.Count - 1); // Clears all objects in this instance except the first dummy one.
-
+            // Clears all objects in this instance except the first dummy one.
+            if (_data.Count > 1)
+                _data.RemoveRange(1, _data.Count - 1);
         }
 
         /// <summary>
-        /// Gets a value indicating whether this instance is read only.
+        /// Removes the first occurrence of a specific object from the <see cref="ICollection{T}"/>.
         /// </summary>
-        /// <value>
-        /// 	<c>true</c> if this instance is read only; otherwise, <c>false</c>.
-        /// </value>
-        public bool IsReadOnly
+        /// <param name="item">The object to remove from the <see cref="ICollection{T}"/>.</param>
+        /// <returns>
+        /// Always throws NotSupportedException as this operation is not supported on a heap.
+        /// </returns>
+        /// <exception cref="NotSupportedException">Always thrown as remove is not supported.</exception>
+        bool ICollection<T>.Remove(T item) => throw new NotSupportedException("Cannot remove arbitrary items from a heap.");
+
+        /// <summary>
+        /// Returns an enumerator that iterates through the collection.
+        /// </summary>
+        /// <returns>An <see cref="IEnumerator{T}"/> that can be used to iterate through the collection.</returns>
+        public IEnumerator<T> GetEnumerator()
         {
-            get
+            for (int i = 1; i < _data.Count; i++)
             {
-                return false;
+                yield return _data[i];
             }
         }
 
-        #endregion
-
-        #region IEnumerable Members
-
         /// <summary>
-        /// Gets the enumerator.
+        /// Returns an enumerator that iterates through a collection.
         /// </summary>
-        /// <returns>An enumerator for enumerating though the collection.</returns>
-        IEnumerator IEnumerable.GetEnumerator()
-        {
-            return GetEnumerator();
-        }
+        /// <returns>An <see cref="IEnumerator"/> that can be used to iterate through the collection.</returns>
+        IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
 
         #endregion
     }

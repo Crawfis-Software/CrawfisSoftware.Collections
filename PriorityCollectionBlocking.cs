@@ -1,40 +1,68 @@
-﻿using System.Threading;
+﻿using System;
+using System.Threading;
 
 namespace CrawfisSoftware.Collections
 {
     /// <summary>
-    /// Represents a first-in, first-out collection of objects. It is based on
-    /// a concrete implementation of the <typeparamref name="CrawfisSoftware.Collections.IPriorityCollection{T}"/> 
-    /// interface. This class
-    /// blocks the thread when adding an item (enqueue) if the buffer is full, and
-    /// blocks the thread when removing an item (dequeue) if the buffer is empty.
+    /// Represents a first-in, first-out collection of objects with thread synchronization.
+    /// This class blocks the thread when adding an item if the buffer is full, and
+    /// blocks the thread when removing an item if the buffer is empty.
     /// </summary>
     /// <typeparam name="T">Specifies the type of elements in the collection.</typeparam>
-    /// <seealso cref="PriorityQueueNonBlocking{T}"/>
     /// <remarks>This class is thread-safe.</remarks>
     public class PriorityCollectionBlocking<T> : IPriorityCollection<T>
     {
+        private const int DefaultCapacity = 16;
+        private const int DefaultSleepTime = 10;
+        private readonly IPriorityCollection<T> _buffer;
+        private readonly object _syncLock = new object();
+        private bool _quitting;
+        private readonly int _sleepTime;
+        private readonly int _capacity;
+
         #region Constructors
-        /// <summary>
-        /// Initializes a new instance of the PriorityQueueBlocking{T}"
-        /// class that is empty and has the default initial capacity.
-        /// </summary>
-        public PriorityCollectionBlocking() : this("RingBuffer", defaultCapacity)
-        {
-        }
 
         /// <summary>
-        /// Initializes a new instance of the PriorityQueueBlocking{T}"
-        /// class that is empty and has the specified initial capacity.
+        /// Initializes a new instance of the <see cref="PriorityCollectionBlocking{T}"/> class
+        /// that is empty and has the default initial capacity.
+        /// </summary>
+        public PriorityCollectionBlocking() : this("RingBuffer", DefaultCapacity) { }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="PriorityCollectionBlocking{T}"/> class
+        /// that is empty and has the specified initial capacity.
         /// </summary>
         /// <param name="bufferType">A string descriptor for the buffer type.</param>
-        /// <param name="capacity">The initial number of elements that the PriorityQueueBlocking{T} can contain.</param>
-        /// <seealso cref="PriorityQueueFactory"/>
-        public PriorityCollectionBlocking(string bufferType, int capacity)
+        /// <param name="capacity">The initial capacity for the collection.</param>
+        /// <param name="sleepTime">Time in ms to sleep after signaling quit.</param>
+        public PriorityCollectionBlocking(string bufferType, int capacity, int sleepTime = DefaultSleepTime)
         {
-            buffer = PriorityCollectionFactory.createQueue<T>(bufferType, capacity);
+            _buffer = PriorityCollectionFactory.CreateCollection<T>(bufferType, capacity);
+            _sleepTime = sleepTime;
+            _capacity = capacity;
         }
+
         #endregion
+
+        #region Properties
+
+        /// <summary>
+        /// Gets the number of elements contained in the collection.
+        /// </summary>
+        public int Count
+        {
+            get
+            {
+                lock (_syncLock)
+                {
+                    return _buffer.Count;
+                }
+            }
+        }
+
+        #endregion
+
+        #region Public Methods
 
         /// <summary>
         /// Signal any blocked threads to quit.
@@ -42,91 +70,97 @@ namespace CrawfisSoftware.Collections
         /// <remarks>This routine is thread-safe.</remarks>
         public void Quit()
         {
-            lock (buffer)
+            lock (_syncLock)
             {
-                quitting = true;
-                Monitor.PulseAll(buffer);
+                _quitting = true;
+                Monitor.PulseAll(_syncLock);
             }
-            System.Threading.Thread.Sleep(sleepTime);
+
+            Thread.Sleep(_sleepTime);
         }
 
-        #region IPriorityCollection<T> Members
+        #endregion
+
+        #region IPriorityCollection<T> Implementation
+
         /// <summary>
-        /// Removes the next item from the collection.
+        /// Removes and returns the next item from the collection.
         /// </summary>
         /// <returns>The next item in the collection.</returns>
-        /// <remarks>This routine is thread-safe.</remarks>
+        /// <exception cref="InvalidOperationException">
+        /// Thrown if a GetNext operation is attempted after calling Quit.
+        /// </exception>
+        /// <remarks>This routine is thread-safe and will block if the collection is empty.</remarks>
         public T GetNext()
         {
-            T item;
-            lock (buffer)
+            lock (_syncLock)
             {
-                while (!quitting && (buffer.Count == 0))
+                while (!_quitting && (_buffer.Count == 0))
                 {
-                    Monitor.Wait(buffer);
+                    Monitor.Wait(_syncLock);
                 }
-                //
-                // What to do now if we are quitting? If the application using this
-                // expects a put for every get, we should not return a default T.
-                // Give the system time to wrap up. May still throw an exception in the
-                // GetNext call.
-                //
-                // TODO: Handle quit better. Note that we currently have the lock.
-                //
-                item = buffer.GetNext();
-                Monitor.Pulse(buffer);
+
+                if (_quitting)
+                {
+                    throw new InvalidOperationException("Cannot get next item - collection is in quitting state.");
+                }
+
+                T item = _buffer.GetNext();
+                Monitor.PulseAll(_syncLock); // Signal waiting threads that might be waiting for space
+                return item;
             }
-            return item;
         }
 
         /// <summary>
-        /// Gets the next item from the collection.
+        /// Returns the next item that would be returned by GetNext without removing it.
         /// </summary>
-        /// <returns>The next item in the collection.</returns>
-        /// <remarks>Unlike GetNext, this method does not change the underlying collection.</remarks>
-        /// <remarks>This routine is thread-safe.</remarks>
+        /// <returns>The next item that would be returned by GetNext.</returns>
+        /// <exception cref="InvalidOperationException">
+        /// Thrown if a Peek operation is attempted after calling Quit or when the collection is empty.
+        /// </exception>
+        /// <remarks>This routine is thread-safe but unlike GetNext will not block if empty.</remarks>
         public T Peek()
         {
-            T item;
-            lock (buffer)
+            lock (_syncLock)
             {
-                while (!quitting && (buffer.Count == 0))
+                if (_quitting)
                 {
-                    Monitor.Wait(buffer);
+                    throw new InvalidOperationException("Cannot peek - collection is in quitting state.");
                 }
-                item = buffer.Peek();
+
+                if (_buffer.Count == 0)
+                {
+                    throw new InvalidOperationException("Cannot peek - collection is empty.");
+                }
+
+                return _buffer.Peek();
             }
-            return item;
         }
 
         /// <summary>
-        /// Adds the item to the collection.
+        /// Adds an item to the collection.
         /// </summary>
-        /// <param name="item">The item to insert into the collection.</param>
-        /// <remarks>This routine is thread-safe.</remarks>
+        /// <param name="item">The item to add.</param>
+        /// <exception cref="InvalidOperationException">
+        /// Thrown if a Put operation is attempted after calling Quit.
+        /// </exception>
+        /// <remarks>This routine is thread-safe and will block if the buffer is full.</remarks>
         public void Put(T item)
         {
-            lock (buffer)
+            lock (_syncLock)
             {
-                while (!quitting && buffer.IsFull())
+                while (!_quitting && IsFull())
                 {
-                    Monitor.Wait(buffer);
+                    Monitor.Wait(_syncLock);
                 }
-                buffer.Put(item);
-                Monitor.Pulse(buffer);
-            }
-        }
 
-        /// <summary>
-        /// Checks whether the collection is full.
-        /// </summary>
-        /// <returns>True if the collection is full. False otherwise.</returns>
-        /// <remarks>This routine is thread-safe.</remarks>
-        public bool IsFull()
-        {
-            lock (buffer)
-            {
-                return (buffer.IsFull());
+                if (_quitting)
+                {
+                    throw new InvalidOperationException("Cannot put item - collection is in quitting state.");
+                }
+
+                _buffer.Put(item);
+                Monitor.Pulse(_syncLock); // Signal a waiting consumer
             }
         }
 
@@ -136,29 +170,25 @@ namespace CrawfisSoftware.Collections
         /// <remarks>This routine is thread-safe.</remarks>
         public void Clear()
         {
-            lock (buffer)
+            lock (_syncLock)
             {
-                buffer.Clear();
-                Monitor.PulseAll(buffer);
+                _buffer.Clear();
+                Monitor.PulseAll(_syncLock); // Signal waiting producers
             }
         }
 
         /// <summary>
-        /// Returns the current number of items in the collection.
+        /// Checks whether the collection is full.
         /// </summary>
-        /// <remarks>This routine is thread-safe.</remarks>
-        public int Count
+        /// <returns>True if the collection is full. False otherwise.</returns>
+        public bool IsFull()
         {
-            get { lock (buffer) return buffer.Count; }
+            lock (_syncLock)
+            {
+                return _buffer.IsFull();
+            }
         }
-        #endregion
 
-        #region Member variables
-        private readonly IPriorityCollection<T> buffer;
-        private bool quitting = false;
-        private const int sleepTime = 256;
-        private const int defaultCapacity = 128;
         #endregion
-
     }
 }

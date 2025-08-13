@@ -28,7 +28,7 @@
         /// <seealso cref="PriorityQueueFactory"/>
         public PriorityCollectionNonBlocking(string bufferType, int capacity)
         {
-            buffer = PriorityCollectionFactory.createQueue<T>(bufferType, capacity);
+            buffer = PriorityCollectionFactory.CreateCollection<T>(bufferType, capacity);
         }
         #endregion
 

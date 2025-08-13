@@ -15,7 +15,7 @@
         /// <param name="capacity">The initial number of elements that the 
         /// <typeparamref name="IPriorityCollection{T}"/> can contain.</param>
         /// <returns>An instance of an <typeparamref name="IPriorityCollection{T}"/>.</returns>
-        public static IPriorityCollection<T> createQueue<T>(string queueType, int capacity)
+        public static IPriorityCollection<T> CreateCollection<T>(string queueType, int capacity)
         {
             if (queueType == "RingBuffer")
                 return new RingBuffer<T>(capacity);

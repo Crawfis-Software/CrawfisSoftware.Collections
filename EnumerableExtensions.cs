@@ -169,10 +169,18 @@ namespace CrawfisSoftware.Collections
         ///          Direction[] directionList = flags.EnumFlagSubsets().ToArray();
         ///          { Direction.N, Direction.E, Direction.S }
         /// </example>
-        public static IEnumerable<T> EnumFlagSubsets<T>(this T flags) where T : struct, IConvertible
+        public static IEnumerable<T> EnumFlagSubsets<T>(this T flags) where T : System.Enum //struct, IConvertible
         {
             if (!typeof(T).IsEnum)
                 throw new ArgumentException("E must be of type Enum and must be have an attribute of Flag.");
+
+            // If the enum does not have [Flags], just return the value itself as a single-element list
+            var hasFlags = typeof(T).GetCustomAttributes(typeof(FlagsAttribute), false).Length > 0;
+            if (!hasFlags)
+            {
+                yield return flags;
+                yield break;
+            }
 
             int inputInt = (int)(object)(T)flags;
             foreach (T value in Enum.GetValues(typeof(T)))
