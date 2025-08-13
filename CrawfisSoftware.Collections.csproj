@@ -5,6 +5,7 @@
     <RootNamespace>CrawfisSoftware.Collections</RootNamespace>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
     <BaseOutputPath>$(SolutionDir)\bin\</BaseOutputPath>
+    <NuGetAudit>False</NuGetAudit>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <DocumentationFile>$(SolutionDir)Documentation\CrawfisSoftware.Collections.xml</DocumentationFile>
