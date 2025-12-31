@@ -14,7 +14,7 @@
         /// <param name="capacity">The initial number of elements that the 
         /// <see cref="IPriorityCollection{T}"/> can contain.</param>
         /// <returns>An instance of an <see cref="IPriorityCollection{T}"/>.</returns>
-        public static IPriorityCollection<T> createQueue<T>(PriorityCollectionType collectionType, int capacity)
+        public static IPriorityCollection<T> CreateCollection<T>(PriorityCollectionType collectionType, int capacity)
         {
             switch (collectionType)
             {

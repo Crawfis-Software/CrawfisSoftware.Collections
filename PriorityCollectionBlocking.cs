@@ -47,11 +47,9 @@ namespace CrawfisSoftware.Collections
         /// Initializes a new instance of the PriorityCollectionBlocking{T}
         /// class that is empty and has the default initial capacity.
         /// </summary>
-        public PriorityCollectionBlocking() : this(PriorityCollectionFactory.createQueue<T>(PriorityCollectionType.RingBuffer, defaultCapacity))
+        public PriorityCollectionBlocking() : this(PriorityCollectionFactory.CreateCollection<T>(PriorityCollectionType.RingBuffer, defaultCapacity))
         {
-            _buffer = PriorityCollectionFactory.CreateCollection<T>(bufferType, capacity);
             _sleepTime = sleepTime;
-            _capacity = capacity;
         }
 
         #endregion
@@ -66,7 +64,7 @@ namespace CrawfisSoftware.Collections
         /// <param name="capacity">The initial number of elements that the PriorityCollectionBlocking{T} can contain.</param>
         /// <seealso cref="PriorityCollectionFactory"/>
         public PriorityCollectionBlocking(PriorityCollectionType collectionType, int capacity)
-            : this(PriorityCollectionFactory.createQueue<T>(collectionType, capacity))
+            : this(PriorityCollectionFactory.CreateCollection<T>(collectionType, capacity))
         {
         }
 
@@ -94,6 +92,19 @@ namespace CrawfisSoftware.Collections
         #region IPriorityCollection<T> Implementation
 
         /// <summary>
+        /// Gets the number of elements contained in the collection.
+        /// </summary>
+        public int Count
+        {
+            get
+            {
+                lock (_syncLock)
+                {
+                    return _buffer.Count;
+                }
+            }
+        }
+        /// <summary>
         /// Removes and returns the next item from the collection.
         /// </summary>
         /// <returns>The next item in the collection.</returns>
@@ -118,6 +129,7 @@ namespace CrawfisSoftware.Collections
                 item = buffer.GetNext();
                 Monitor.Pulse(lockObject);
             }
+            return item;
         }
 
         /// <summary>
@@ -193,15 +205,7 @@ namespace CrawfisSoftware.Collections
                 Monitor.PulseAll(lockObject);
             }
         }
-
-        /// <summary>
-        /// Checks whether the collection is full.
-        /// </summary>
-        /// <returns>True if the collection is full. False otherwise.</returns>
-        public bool IsFull()
-        {
-            get { lock (lockObject) return buffer.Count; }
-        }
+        #endregion IPriorityCollection<T> Implementation
 
         #region Member variables
         private readonly IPriorityCollection<T> buffer;
