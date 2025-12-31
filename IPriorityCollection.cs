@@ -13,25 +13,30 @@ namespace CrawfisSoftware.Collections
         /// </summary>
         /// <returns>The next item in the collection.</returns>
         T GetNext();
+
         /// <summary>
         /// Gets the next item from the collection.
         /// </summary>
         /// <returns>The next item from the collection.</returns>
         /// <remarks>Unlike GetNext, this method does not change the underlying collection.</remarks>
         T Peek();
+
         /// <summary>
         /// Adds the item to the collection.
         /// </summary>
         /// <param name="item">The item to insert into the collection.</param>
         void Put(T item);
+
         /// <summary>
         /// The number of items currently in the collection.
         /// </summary>
         int Count { get; }
+
         /// <summary>
         /// Clear the buffer.
         /// </summary>
         void Clear();
+
         /// <summary>
         /// Checks whether the collection is full.
         /// </summary>

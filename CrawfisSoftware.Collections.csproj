@@ -1,18 +1,44 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>netstandard2.1</TargetFramework>
+    <TargetFrameworks>netstandard2.1</TargetFrameworks>
     <OutputType>Library</OutputType>
     <RootNamespace>CrawfisSoftware.Collections</RootNamespace>
-    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <Nullable>enable</Nullable>
+    <LangVersion>8.0</LangVersion>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <DocumentationFile>$(SolutionDir)Documentation\CrawfisSoftware.Collections.xml</DocumentationFile>
     <BaseOutputPath>$(SolutionDir)\bin\</BaseOutputPath>
     <NuGetAudit>False</NuGetAudit>
+    
+    <!-- Package Information -->
+    <Version>1.1.0</Version>
+    <Authors>Crawfis Software</Authors>
+    <Company>Crawfis Software</Company>
+    <Description>Common interface for collections, including Queues, Stacks and Multithreaded buffers. Compatible with Unity3D.</Description>
+    <Copyright>Copyright © 2025</Copyright>
+    <PackageId>CrawfisSoftware.Collections</PackageId>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
   </PropertyGroup>
+  
+  <!-- Configuration for Unity3D compatibility -->
+  <PropertyGroup>
+    <!-- Ensure compatibility with Unity's C# 8.0 support -->
+    <NoWarn>$(NoWarn);nullable</NoWarn>
+    <!-- Disable C# 9.0+ features that Unity doesn't support -->
+    <EnableNETAnalyzers>false</EnableNETAnalyzers>
+  </PropertyGroup>
+  
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <DocumentationFile>$(SolutionDir)Documentation\CrawfisSoftware.Collections.xml</DocumentationFile>
     <OutputPath>$(SolutionDir)bin\Debug\</OutputPath>
   </PropertyGroup>
+  
   <PropertyGroup Condition=" '$(Configuration)' == 'Release' ">
     <OutputPath>$(SolutionDir)bin\Release\</OutputPath>
     <DocumentationFile>$(SolutionDir)Documentation\CrawfisSoftware.Collections.xml</DocumentationFile>
   </PropertyGroup>
+  
+  <ItemGroup>
+    <Folder Include="Properties\" />
+  </ItemGroup>
 </Project>
