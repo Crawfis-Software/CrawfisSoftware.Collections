@@ -55,10 +55,15 @@
                 {
                     MasterSwap();
                 }
-                TryMasterSwap();
+                else if (TryMasterSwap())
+                {
+                    // Successfully swapped in non-blocking mode
+                }
             }
-
-            SlaveSwap();
+            else
+            {
+                UpdateSlaveLocks();
+            }
         }
 
         /// <summary>
@@ -92,9 +97,14 @@
 
         #region Properties
         /// <summary>
-        /// Get the current front buffer.
+        /// Gets the current front buffer (typically owned by the master thread after swap).
         /// </summary>
-        /// <remarks>This routine is thread-safe under the single use-case this class is designed for.</remarks>
+        /// <value>The buffer currently designated as "front".</value>
+        /// <remarks>
+        /// <para><strong>Thread Safety:</strong> Safe only when accessed by the thread that owns the lock on this buffer.</para>
+        /// <para>Master typically reads this after a swap completes. Slave reads this after <see cref="SwapBuffers"/> unblocks.</para>
+        /// <para>No explicit synchronization in the getter - relies on Monitor memory barriers in swap operations.</para>
+        /// </remarks>
         public T Front
         {
             get { return front; }
@@ -121,7 +131,7 @@
             System.Threading.Monitor.Exit(back);
             return true;
         }
-        private T SlaveSwap()
+        private T UpdateSlaveLocks()
         {
             System.Threading.Monitor.Exit(back);
             System.Threading.Monitor.Enter(front);

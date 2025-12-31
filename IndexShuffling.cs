@@ -1,11 +1,15 @@
-﻿using System;
+﻿using CrawfisSoftware.Extensions;
+
+using System;
 using System.Collections.Generic;
 using System.Linq;
 
 namespace CrawfisSoftware.Collections
 {
     /// <summary>
-    /// Static class for shuffling array indices.
+    /// Static class for creating arrays of indices via shuffling, random selection, and replication.
+    /// Provides various strategies for generating index arrays including shuffle without duplicates,
+    /// random selection with possible duplicates, and replicated single index selection.
     /// </summary>
     public static class IndexShuffling
     {
@@ -24,7 +28,7 @@ namespace CrawfisSoftware.Collections
             int[] indices;
             if (singleChoice)
             {
-                indices = RandomSingleChoice(random, totalSetSize, numberOfChoices);
+                indices = ReplicateRandomIndex(random, totalSetSize, numberOfChoices);
             }
             else if (noDuplicates)
             {
@@ -38,7 +42,7 @@ namespace CrawfisSoftware.Collections
         }
 
         /// <summary>
-        /// Generate a set (n=numberOfChoices) of indices for a set of size totalSetSize, with out duplicates.
+        /// Generate a set (n=numberOfChoices) of indices for a set of size totalSetSize, without duplicates if possible (totalSetSize > numberOfChoices).
         /// </summary>
         /// <param name="random">A seeded random number generator.</param>
         /// <param name="totalSetSize">The maximum index of the set.</param>
@@ -49,7 +53,7 @@ namespace CrawfisSoftware.Collections
             int[] allIndices = new int[totalSetSize];
             for (int i = 0; i < totalSetSize; i++)
                 allIndices[i] = i;
-            return allIndices.Shuffle(random).MakeInfinite().Take(totalSetSize).ToArray();
+            return allIndices.Shuffle(random).MakeInfinite().Take(numberOfChoices).ToArray();
         }
 
         /// <summary>
@@ -98,7 +102,7 @@ namespace CrawfisSoftware.Collections
         /// <param name="totalSetSize">The maximum index of the set.</param>
         /// <param name="numberOfChoices">The desired number of indices to return.</param>
         /// <returns>An array of indices of size numberOfChoices.</returns>
-        public static int[] RandomSingleChoice(System.Random random, int totalSetSize, int numberOfChoices)
+        public static int[] ReplicateRandomIndex(System.Random random, int totalSetSize, int numberOfChoices)
         {
             int[] indices = new int[numberOfChoices];
             //int sample = UnityEngine.Random.Range(0, count);
@@ -114,10 +118,10 @@ namespace CrawfisSoftware.Collections
         /// <param name="totalSetSize">The maximum index of the set.</param>
         /// <param name="numberOfChoices">The desired number of indices to return.</param>
         /// <returns>An array of indices of size numberOfChoices.</returns>
-        public static int[] RandomSingleChoice(int totalSetSize, int numberOfChoices)
+        public static int[] ReplicateRandomIndex(int totalSetSize, int numberOfChoices)
         {
             System.Random random = new System.Random();
-            return RandomSingleChoice(random, totalSetSize, numberOfChoices);
+            return ReplicateRandomIndex(random, totalSetSize, numberOfChoices);
         }
 
         /// <summary>

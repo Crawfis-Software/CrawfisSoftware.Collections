@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 
-namespace CrawfisSoftware.Collections
+namespace CrawfisSoftware.Extensions
 {
     /// <summary>
     /// Static class of extensions for IEnumerable and IList.
@@ -16,10 +16,10 @@ namespace CrawfisSoftware.Collections
         /// <param name="finiteList">A list.</param>
         /// <param name="random">Optional random number generator.</param>
         /// <returns>An enumeration of the list elements.</returns>
-        public static IEnumerable<T> Shuffle<T>(this IList<T> finiteList, System.Random random = null)
+        public static IEnumerable<T> Shuffle<T>(this IList<T> finiteList, Random random = null)
         {
             //random ??= new System.Random();
-            if (random == null) random = new System.Random();
+            if (random == null) random = new Random();
 
             int count = finiteList.Count;
             var permutation = new int[count];
@@ -81,7 +81,7 @@ namespace CrawfisSoftware.Collections
         /// <remarks>Equivalent to using LINQ's Take(numberOfSamples) with MakeInfinite(finiteSet).</remarks>
         public static IEnumerable<T> TakeWithRepeats<T>(this IEnumerable<T> stream, int numberOfSamples)
         {
-            return MakeInfinite(stream).Take(numberOfSamples);
+            return stream.MakeInfinite().Take(numberOfSamples);
         }
         /// <summary>
         /// Performs a n-Cartesian product (or cross product) from the 
@@ -96,7 +96,7 @@ namespace CrawfisSoftware.Collections
             IEnumerable<IEnumerable<T>> inputs)
         {
             return inputs.Aggregate(
-                EnumerableFrom(Enumerable.Empty<T>()),
+                Enumerable.Empty<T>().EnumerableFrom(),
                 (oldCoordinate, newCoordinate) =>
                     from cartesianProductInSoFar in oldCoordinate
                     from item in newCoordinate
@@ -115,7 +115,7 @@ namespace CrawfisSoftware.Collections
             params IEnumerable<T>[] inputs)
         {
             return inputs.Aggregate(
-                EnumerableFrom(Enumerable.Empty<T>()),
+                Enumerable.Empty<T>().EnumerableFrom(),
                 (oldCoordinate, newCoordinate) =>
                     from cartesianProductInSoFar in oldCoordinate
                     from item in newCoordinate
@@ -142,22 +142,30 @@ namespace CrawfisSoftware.Collections
         /// <example>Direction[] enums = new[] { Direction.N, Direction.S };
         ///          Direction flags = enums.EnumFlagUnion(); // Direction.N | Direction.S
         /// </example>
-        public static T EnumFlagUnion<T>(this IEnumerable<T> values) where T : struct, IConvertible
+        public static T EnumFlagUnion<T>(this IEnumerable<T> values) where T : System.Enum
         {
-            if (!typeof(T).IsEnum)
-                throw new ArgumentException("E must be of type Enum and must be have an attribute of Flag.");
-
             int builtValue = 0;
-            foreach (T value in Enum.GetValues(typeof(T)))
+            foreach (var item in values)
             {
-                if (values.Contains(value))
-                {
-                    builtValue |= Convert.ToInt32(value);
-                }
+                builtValue |= Convert.ToInt32(item);
             }
-            return (T)Enum.Parse(typeof(T), builtValue.ToString());
+            T result = (T)Enum.ToObject(typeof(T), builtValue);
+            if (System.Enum.IsDefined(typeof(T), result)) return result;
+            throw new ArgumentException("The values do not represent a valid flag combination.");
         }
+        //public static T EnumFlagUnion<T>(this IEnumerable<T> values) where T : struct, IConvertible
+        //{
+        //    if (!typeof(T).IsEnum)
+        //        throw new ArgumentException("E must be of type Enum and must be have an attribute of Flag.");
 
+        //    int builtValue = 0;
+        //    foreach (T value in Enum.GetValues(typeof(T)))
+        //    {
+        //        if (values.Contains(value))
+        //            builtValue |= Convert.ToInt32(value);
+        //    }
+        //    return (T)Enum.Parse(typeof(T), builtValue.ToString());
+        //}
 
         /// <summary>
         /// Returns a list of individual Enum values from a Enum Flag.
@@ -185,14 +193,23 @@ namespace CrawfisSoftware.Collections
             int inputInt = (int)(object)(T)flags;
             foreach (T value in Enum.GetValues(typeof(T)))
             {
-                int valueInt = (int)(object)(T)value;
-                if (0 != (valueInt & inputInt))
-                {
+                if (flags.HasFlag(value))
                     yield return value;
-                }
             }
         }
+        //public static IEnumerable<T> EnumFlagSubsets<T>(this T flags) where T : struct, IConvertible
+        //{
+        //    if (!typeof(T).IsEnum)
+        //        throw new ArgumentException("E must be of type Enum and must be have an attribute of Flag.");
 
+        //    int inputInt = (int)(object)flags;
+        //    foreach (T value in Enum.GetValues(typeof(T)))
+        //    {
+        //        int valueInt = (int)(object)value;
+        //        if (0 != (valueInt & inputInt))
+        //            yield return value;
+        //    }
+        //}
         private static IEnumerable<T> EnumerableFrom<T>(this T item)
         {
             yield return item;
