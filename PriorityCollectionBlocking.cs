@@ -4,7 +4,7 @@ namespace CrawfisSoftware.Collections
 {
     /// <summary>
     /// Represents a first-in, first-out collection of objects. It is based on
-    /// a concrete implementation of the <typeparamref name="CrawfisSoftware.Collections.IPriorityCollection{T}"/> 
+    /// a concrete implementation of the <see cref="IPriorityCollection{T}"/> 
     /// interface. This class
     /// blocks the thread when adding an item (enqueue) if the buffer is full, and
     /// blocks the thread when removing an item (dequeue) if the buffer is empty.
@@ -16,23 +16,42 @@ namespace CrawfisSoftware.Collections
     {
         #region Constructors
         /// <summary>
-        /// Initializes a new instance of the PriorityQueueBlocking{T}"
+        /// Initializes a new instance of the PriorityCollectionBlocking{T}
+        /// class that wraps the specified priority collection.
+        /// </summary>
+        /// <param name="innerCollection">The underlying priority collection to wrap with blocking behavior.</param>
+        /// <exception cref="System.ArgumentNullException">Thrown when innerCollection is null.</exception>
+        /// <remarks>
+        /// <para>WARNING: The caller must not retain or access the <paramref name="innerCollection"/> reference 
+        /// after passing it to this constructor. External modifications to the collection will bypass this 
+        /// class's synchronization mechanisms and violate thread-safety guarantees.</para>
+        /// <para>For guaranteed thread-safety, use the parameterless constructor or the constructor that 
+        /// accepts collectionType and capacity parameters, which create internal collections that cannot be 
+        /// accessed externally.</para>
+        /// </remarks>
+        public PriorityCollectionBlocking(IPriorityCollection<T> innerCollection)
+        {
+            buffer = innerCollection ?? throw new System.ArgumentNullException(nameof(innerCollection));
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the PriorityCollectionBlocking{T}
         /// class that is empty and has the default initial capacity.
         /// </summary>
-        public PriorityCollectionBlocking() : this("RingBuffer", defaultCapacity)
+        public PriorityCollectionBlocking() : this(PriorityCollectionFactory.createQueue<T>(PriorityCollectionType.RingBuffer, defaultCapacity))
         {
         }
 
         /// <summary>
-        /// Initializes a new instance of the PriorityQueueBlocking{T}"
+        /// Initializes a new instance of the PriorityCollectionBlocking{T}
         /// class that is empty and has the specified initial capacity.
         /// </summary>
-        /// <param name="bufferType">A string descriptor for the buffer type.</param>
-        /// <param name="capacity">The initial number of elements that the PriorityQueueBlocking{T} can contain.</param>
-        /// <seealso cref="PriorityQueueFactory"/>
-        public PriorityCollectionBlocking(string bufferType, int capacity)
+        /// <param name="collectionType">The type of priority collection to use as the underlying buffer.</param>
+        /// <param name="capacity">The initial number of elements that the PriorityCollectionBlocking{T} can contain.</param>
+        /// <seealso cref="PriorityCollectionFactory"/>
+        public PriorityCollectionBlocking(PriorityCollectionType collectionType, int capacity)
+            : this(PriorityCollectionFactory.createQueue<T>(collectionType, capacity))
         {
-            buffer = PriorityCollectionFactory.createQueue<T>(bufferType, capacity);
         }
         #endregion
 
@@ -42,10 +61,10 @@ namespace CrawfisSoftware.Collections
         /// <remarks>This routine is thread-safe.</remarks>
         public void Quit()
         {
-            lock (buffer)
+            lock (lockObject)
             {
                 quitting = true;
-                Monitor.PulseAll(buffer);
+                Monitor.PulseAll(lockObject);
             }
             System.Threading.Thread.Sleep(sleepTime);
         }
@@ -59,22 +78,14 @@ namespace CrawfisSoftware.Collections
         public T GetNext()
         {
             T item;
-            lock (buffer)
+            lock (lockObject)
             {
                 while (!quitting && (buffer.Count == 0))
                 {
-                    Monitor.Wait(buffer);
+                    Monitor.Wait(lockObject);
                 }
-                //
-                // What to do now if we are quitting? If the application using this
-                // expects a put for every get, we should not return a default T.
-                // Give the system time to wrap up. May still throw an exception in the
-                // GetNext call.
-                //
-                // TODO: Handle quit better. Note that we currently have the lock.
-                //
                 item = buffer.GetNext();
-                Monitor.Pulse(buffer);
+                Monitor.Pulse(lockObject);
             }
             return item;
         }
@@ -88,11 +99,11 @@ namespace CrawfisSoftware.Collections
         public T Peek()
         {
             T item;
-            lock (buffer)
+            lock (lockObject)
             {
                 while (!quitting && (buffer.Count == 0))
                 {
-                    Monitor.Wait(buffer);
+                    Monitor.Wait(lockObject);
                 }
                 item = buffer.Peek();
             }
@@ -106,14 +117,14 @@ namespace CrawfisSoftware.Collections
         /// <remarks>This routine is thread-safe.</remarks>
         public void Put(T item)
         {
-            lock (buffer)
+            lock (lockObject)
             {
                 while (!quitting && buffer.IsFull())
                 {
-                    Monitor.Wait(buffer);
+                    Monitor.Wait(lockObject);
                 }
                 buffer.Put(item);
-                Monitor.Pulse(buffer);
+                Monitor.Pulse(lockObject);
             }
         }
 
@@ -124,7 +135,7 @@ namespace CrawfisSoftware.Collections
         /// <remarks>This routine is thread-safe.</remarks>
         public bool IsFull()
         {
-            lock (buffer)
+            lock (lockObject)
             {
                 return (buffer.IsFull());
             }
@@ -136,10 +147,10 @@ namespace CrawfisSoftware.Collections
         /// <remarks>This routine is thread-safe.</remarks>
         public void Clear()
         {
-            lock (buffer)
+            lock (lockObject)
             {
                 buffer.Clear();
-                Monitor.PulseAll(buffer);
+                Monitor.PulseAll(lockObject);
             }
         }
 
@@ -149,13 +160,14 @@ namespace CrawfisSoftware.Collections
         /// <remarks>This routine is thread-safe.</remarks>
         public int Count
         {
-            get { lock (buffer) return buffer.Count; }
+            get { lock (lockObject) return buffer.Count; }
         }
         #endregion
 
         #region Member variables
         private readonly IPriorityCollection<T> buffer;
-        private bool quitting = false;
+        private readonly object lockObject = new object();
+        private volatile bool quitting = false;
         private const int sleepTime = 256;
         private const int defaultCapacity = 128;
         #endregion

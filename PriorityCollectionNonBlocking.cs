@@ -1,7 +1,7 @@
 ﻿namespace CrawfisSoftware.Collections
 {
     /// <summary>
-    /// A thread-safe, but non-blocking wrapper on a <typeparamref name="IPriorityQUeue{T}"/>. 
+    /// A thread-safe, but non-blocking wrapper on a <see cref="IPriorityCollection{T}"/>. 
     /// </summary>
     /// <typeparam name="T">Specifies the type of elements in the collection.</typeparam>
     /// <seealso cref="CrawfisSoftware.Collections.PriorityQueueBlocking{T}"/>
@@ -10,25 +10,25 @@
     {
         #region Constructors
         /// <summary>
-        /// Initializes a new instance of the <typeparamref name="PriorityQueueNonBlocking{T}"/> 
+        /// Initializes a new instance of the <see cref="PriorityCollectionNonBlocking{T}"/> 
         /// class that is empty and has the default initial capacity.
         /// </summary>
         public PriorityCollectionNonBlocking()
-            : this("RingBuffer", defaultCapacity)
+            : this(PriorityCollectionType.RingBuffer, defaultCapacity)
         {
         }
 
         /// <summary>
-        /// Initializes a new instance of the <typeparamref name="PriorityQueueNonBlocking{T}"/> 
+        /// Initializes a new instance of the <see cref="PriorityCollectionNonBlocking{T}"/> 
         /// class that is empty and has the specified initial capacity.
         /// </summary>
-        /// <param name="bufferType">A string descriptor for the buffer type.</param>
+        /// <param name="collectionType">The type of priority collection to use as the underlying buffer.</param>
         /// <param name="capacity">The initial number of elements that the 
-        /// <typeparamref name="PriorityQueueNonBlocking{T}"/> can contain.</param>
-        /// <seealso cref="PriorityQueueFactory"/>
-        public PriorityCollectionNonBlocking(string bufferType, int capacity)
+        /// <see cref="PriorityCollectionNonBlocking{T}"/> can contain.</param>
+        /// <seealso cref="PriorityCollectionFactory"/>
+        public PriorityCollectionNonBlocking(PriorityCollectionType collectionType, int capacity)
         {
-            buffer = PriorityCollectionFactory.createQueue<T>(bufferType, capacity);
+            buffer = PriorityCollectionFactory.createQueue<T>(collectionType, capacity);
         }
         #endregion
 
