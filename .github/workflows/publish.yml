@@ -14,7 +14,7 @@ jobs:
       - name: Setup .NET
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: '8.0.x' # Update to your target version
+          dotnet-version: '8.0.x'
 
       - name: Restore
         run: dotnet restore
@@ -22,12 +22,11 @@ jobs:
       - name: Build
         run: dotnet build --configuration Release --no-restore
 
-    - name: Pack (version from tag)
+      - name: Pack (version from tag)
         shell: bash
         run: |
-          # This removes the 'v' from the start of the tag name
           VERSION="${GITHUB_REF_NAME#v}"
           dotnet pack -c Release --no-restore -o out -p:PackageVersion=$VERSION -p:Version=$VERSION
 
       - name: Push to NuGet
-        run: dotnet nuget push ./dist/*.nupkg --api-key ${{ secrets.NUGET_API_KEY }} --source https://api.nuget.org/v3/index.json --skip-duplicate
+        run: dotnet nuget push "out/*.nupkg" --api-key ${{ secrets.NUGET_API_KEY }} --source "https://api.nuget.org/v3/index.json" --skip-duplicate
