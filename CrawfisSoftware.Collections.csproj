@@ -11,7 +11,7 @@
     <NuGetAudit>False</NuGetAudit>
     
     <!-- Package Information -->
-    <Version>1.1.1</Version>
+    <Version>1.1.0</Version>
     <Authors>Crawfis Software</Authors>
     <Company>Crawfis Software</Company>
     <Description>Common interface for collections, including Queues, Stacks and Multithreaded buffers. Compatible with Unity3D.</Description>
