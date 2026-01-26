@@ -6,6 +6,86 @@ A .NET Standard 2.1 library providing specialized collection types for graph alg
 
 `CrawfisSoftware.Collections` provides a unified interface (`IPriorityCollection<T>`) for working with different data structures commonly used in graph algorithms and pathfinding. By abstracting queue, stack, heap, and ring buffer implementations behind a common interface, you can easily switch between breadth-first search (BFS), depth-first search (DFS), A*, and Dijkstra's algorithms by simply changing the collection type.
 
+## CrawfisSoftware.Graph integration: indexed traversal APIs
+
+The traversal extensions are implemented in the `CrawfisSoftware.Graph` project/package, and are designed to use the collections in this package as interchangeable “frontier” implementations.
+
+### `IndexedGraphTraversalExtensions` (BFS / DFS / Dijkstra)
+
+These extension methods construct the appropriate enumerator and pick the right `IPriorityCollection<T>` adaptor for you:
+
+- BFS uses `QueueAdaptor<T>`
+- DFS uses `StackAdaptor<T>`
+- Dijkstra uses `HeapAdaptor<T>` with a path-cost comparer
+
+Examples (node indices):
+
+```csharp
+using CrawfisSoftware.Collections.Graph;
+
+IIndexedGraph<string, float> graph = /* ... */;
+int start = 0;
+
+// BFS
+foreach (int node in graph.BreadthFirstTraversalNodes(start))
+{
+    // visit node
+}
+
+// DFS
+foreach (int node in graph.DepthFirstTraversalNodes(start))
+{
+    // visit node
+}
+
+// Dijkstra (edge.Value is used as the numeric cost here)
+foreach (var (nodeIndex, cost) in graph.DijkstraTraversalNodes(start, edge => edge.Value))
+{
+    // nodeIndex reached with best-known cost
+}
+```
+
+Examples (edges for parent/path reconstruction):
+
+```csharp
+using CrawfisSoftware.Collections.Graph;
+
+IIndexedGraph<string, int> graph = /* ... */;
+int start = 0;
+
+var parent = new Dictionary<int, IIndexedEdge<int>>();
+foreach (var edge in graph.BreadthFirstTraversalNodesWithEdges(start))
+{
+    if (!parent.ContainsKey(edge.To))
+        parent[edge.To] = edge;
+}
+```
+
+### `IndexedGraphEnumerator<N, E>` (custom traversal order)
+
+If you want to explicitly control the traversal policy, you can create an `IndexedGraphEnumerator<N,E>` directly and supply your own `IPriorityCollection<int>`.
+
+```csharp
+using CrawfisSoftware.Collections.Graph;
+
+IIndexedGraph<string, int> graph = /* ... */;
+int start = 0;
+
+// Equivalent to DFS
+var dfs = new IndexedGraphEnumerator<string, int>(graph, new StackAdaptor<int>());
+foreach (int node in dfs.TraverseNodes(start))
+{
+}
+
+// Equivalent to BFS
+var bfs = new IndexedGraphEnumerator<string, int>(graph, new QueueAdaptor<int>());
+foreach (int node in bfs.TraverseNodes(start))
+{
+}
+```
+
+This is the main “consistent interface” story: the enumerator is stable, and the collection you supply determines the traversal behavior.
+
 ## Key Features
 
 - **Unified Collection Interface**: Single interface for Queue, Stack, Heap, Ring Buffer, and more
