@@ -1,44 +1,41 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<?xml version="1.0" encoding="utf-8"?>
+<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFrameworks>netstandard2.1</TargetFrameworks>
-    <OutputType>Library</OutputType>
-    <RootNamespace>CrawfisSoftware.Collections</RootNamespace>
-    <Nullable>enable</Nullable>
-    <LangVersion>8.0</LangVersion>
-    <GenerateDocumentationFile>true</GenerateDocumentationFile>
-    <DocumentationFile>$(SolutionDir)Documentation\CrawfisSoftware.Collections.xml</DocumentationFile>
-    <BaseOutputPath>$(SolutionDir)\bin\</BaseOutputPath>
-    <NuGetAudit>False</NuGetAudit>
-    
-    <!-- Package Information -->
-    <Version>1.1.0</Version>
-    <Authors>Crawfis Software</Authors>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RepositoryUrl>https://github.com/Crawfis-Software/CrawfisSoftware.Collections</RepositoryUrl>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageIcon>icon.png</PackageIcon>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <Description>Standard library for CrawfisSoftware.Collections.</Description>
     <Company>Crawfis Software</Company>
-    <Description>Common interface for collections, including Queues, Stacks and Multithreaded buffers. Compatible with Unity3D.</Description>
-    <Copyright>Copyright © 2026</Copyright>
+    <PackageProjectUrl>https://github.com/Crawfis-Software</PackageProjectUrl>
+    <Copyright>Copyright (c) Crawfis Software 2026</Copyright>
+    <Authors>Crawfis Software</Authors>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <LangVersion>10.0</LangVersion>
+    <RepositoryType>git</RepositoryType>
     <PackageId>CrawfisSoftware.Collections</PackageId>
-    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <Nullable>enable</Nullable>
+    <TargetFrameworks>netstandard2.1;net8.0</TargetFrameworks>
   </PropertyGroup>
-  
-  <!-- Configuration for Unity3D compatibility -->
-  <PropertyGroup>
-    <!-- Ensure compatibility with Unity's C# 8.0 support -->
-    <NoWarn>$(NoWarn);nullable</NoWarn>
-    <!-- Disable C# 9.0+ features that Unity doesn't support -->
-    <EnableNETAnalyzers>false</EnableNETAnalyzers>
-  </PropertyGroup>
-  
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
-    <DocumentationFile>$(SolutionDir)Documentation\CrawfisSoftware.Collections.xml</DocumentationFile>
-    <OutputPath>$(SolutionDir)bin\Debug\</OutputPath>
-  </PropertyGroup>
-  
-  <PropertyGroup Condition=" '$(Configuration)' == 'Release' ">
-    <OutputPath>$(SolutionDir)bin\Release\</OutputPath>
-    <DocumentationFile>$(SolutionDir)Documentation\CrawfisSoftware.Collections.xml</DocumentationFile>
-  </PropertyGroup>
-  
   <ItemGroup>
-    <Folder Include="Properties\" />
+    <None Include="README.md" Pack="true" PackagePath="\" />
+    <None Include="icon.png" Pack="true" PackagePath="\" />
   </ItemGroup>
+  <PropertyGroup>
+    <PackageId>CrawfisSoftware.Collections</PackageId>
+    <Authors>Crawfis Software</Authors>
+    <Description>Consistent interface around many different collection types: Stacks, Queues, priority queues, etc. Used in Graph queries</Description>
+    <RepositoryUrl>https://github.com/Crawfis-Software/CrawfisSoftware.Collections</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageProjectUrl>https://github.com/Crawfis-Software/CrawfisSoftware.Collections</PackageProjectUrl>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageReleaseNotes>Please see CHANGELOG.md for release details.</PackageReleaseNotes>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
 </Project>
